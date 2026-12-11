@@ -1,6 +1,6 @@
 # Personal Agent Protocol — Modern Spec Writing exercise
 
-> Unofficial editorial adaptation of draft 1.0. Changed on 2026-11-13.
+> Unofficial editorial adaptation of draft 1.0. Changed on 2026-12-11.
 > This exercise is for review. It is not an approved protocol specification.
 > Implementation, interoperability, and formal ASD-STE100 checks have not been run.
 
@@ -529,7 +529,9 @@ sequenceDiagram
 
 **REQ-A05**: The PA MUST set the assertion's `aud` to the Company's issuer as one string.
 
-**REQ-A06**: The Company MUST reject an assertion whose `aud` differs character for character from its issuer, including an audience equal to the token endpoint URL.
+**REQ-A06**: The Company MUST reject an assertion unless `aud` matches the Company's issuer character for character.
+
+This check also applies when `aud` is the token endpoint URL.
 
 **REQ-A07**: The PA MUST issue short-lived client assertions with `iat` and a unique, unguessable `jti`, under RFC 7523 Section 3.
 
@@ -2123,6 +2125,7 @@ Conditional results reflect Company choices rather than requiring optional behav
 | Service token at another route | MCP token used at another endpoint on same host | Company rejects token | REQ-I06 |
 | No Session header | Resource depends on Session state | HTTP 400 `invalid_session` | REQ-S35, REQ-S40 |
 | Header ignored | Resource uses no Session claims; valid independent OAuth | Company can handle request; no Session attribution is made | PERM-S42, REQ-S41 |
+| Delegation below boundary | `exp - iat` is 86,399 seconds, otherwise valid and not expired | Lifetime check passes | REQ-S21, REQ-S28 |
 | Delegation boundary | `exp - iat` is 86,400 seconds, otherwise valid and not expired | Lifetime check passes | REQ-S21, REQ-S28 |
 | Delegation over boundary | Lifetime 86,401 seconds | HTTP 400 `invalid_session` | REQ-S28, REQ-S30 |
 | Directly signed Session | Session signature uses JWKS key without delegation | HTTP 400 `invalid_session` | REQ-S30 |

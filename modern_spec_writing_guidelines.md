@@ -12,13 +12,11 @@ The goals are to help them:
 
 ### 1. Clear Scope
 
-**1.1** State what the document specifies at the beginning.
+**1.1** State what the document specifies in the opening paragraph of the specification.
 
 ### 2. Normative References
 
-**2.1** List all external specifications needed to interpret the document.
-
-**2.2** Give their versions and links.
+**2.1** Give the version and link for each external specification needed to interpret the document.
 
 **2.3** Identify the external rules that implementations must use.
 
@@ -42,17 +40,15 @@ The goals are to help them:
 
 ### 4. Abbreviations
 
-**4.1** Provide an abbreviations and symbols table before the main content.
+**4.1** List each abbreviation and symbol with its meaning in a table before the main content.
 
 ### 5. Actors
 
 **5.1** Define actors before their requirements.
 
-**5.2** Identify the actors that must conform to the specification.
+**5.2** Identify each actor as a conforming actor or an external actor, such as a browser.
 
-**5.3** Identify external actors, such as browsers and intermediaries.
-
-**5.4** Define one actor per line or table row. Do not combine actors in one definition.
+**5.4** Use one line or table row per actor definition.
 
 ### 6. Goal
 
@@ -64,19 +60,17 @@ The goals are to help them:
 
 **7.1** Show interactions in a Mermaid `sequenceDiagram`.
 
-**7.2** Enable `autonumber`.
+**7.2** Use Mermaid `autonumber` as the only source of message numbers.
 
-**7.3** Do not add a second set of step numbers.
-
-**7.4** Do not count notes as numbered messages.
+**7.4** Use Mermaid notes for commentary that has no message number.
 
 **7.5** Label each message with its provision IDs and key parameters.
 
 **7.6** Link each variable to its steps and provisions.
 
-**7.7** Keep a complete provision-to-step reference table when inline references interrupt reading.
+**7.7** If a sentence about an interaction needs three or more provision IDs, put the complete provision-to-step mapping in a table.
 
-**7.8** Keep diagrams, tables, and provisions consistent.
+**7.8** Check that actors, message order, parameters, and conditions agree across diagrams, tables, and provisions.
 
 **7.9** Label optional paths and illustrative choices.
 
@@ -84,32 +78,26 @@ The goals are to help them:
 
 **7.11** Identify local actions that have no message step. Do not add messages only to number those actions.
 
-**7.12** Give every figure and table a number and a title. Use separate number sequences for figures and tables.
+**7.12** Give each figure, table, and example a number and a title. Use a separate number sequence for each type.
 
-**7.13** Refer to each figure or table by its number.
+**7.13** Refer to each figure, table, or example by its number.
 
 **7.14** Validate each diagram with its diagram tool before review.
 
 **7.15** Put the explanation before cross-reference details.
 
-**7.16** Use short references in prose. Put long ID lists in reference tables.
-
-**7.17** Use short Markdown headings as link targets. Do not depend on raw HTML anchors.
+**7.17** Use Markdown headings as link targets. For a figure, table, or example, use its type and number, such as `#### Example-1`.
+Put the descriptive title on the next line.
 
 **7.18** Check internal links in the intended Markdown preview tools.
 
-**7.19** For content inside a block quote, link to a heading outside the quote.
-
-Keep link-target headings short. Put the descriptive title on the next line.
-For an example, put the link-target heading before its block quote.
+**7.19** For quoted content, put the link-target heading immediately before the block quote.
 
 ### 8. Active Voice and Actor Ownership
 
-**8.1** Make the actor the subject.
+**8.1** Use the responsible actor as the grammatical subject of each provision.
 
-**8.2** For external actors, specify what the implementation must send or expect.
-
-**8.3** Do not promise that an external actor will obey an instruction.
+**8.2** For external actors, specify what a conforming actor must send or expect. Assign obligations only to conforming actors.
 
 [Example 2](#example-2) makes the responsible actor the subject.
 
@@ -123,15 +111,13 @@ For an example, put the link-target heading before its block quote.
 
 ### 9. Labeled, Atomic Provisions
 
-**9.1** Put one provision on each line or numbered item.
+**9.1** Use one instruction per sentence. Write each provision as one sentence on a separate line or in a separate numbered item.
 
 **9.2** Give each provision a unique ID.
 
-**9.3** State the actor, condition, action, and expected result.
+**9.3** State the applicable condition, the action, and the expected result.
 
-**9.4** Give each failure action its own provision.
-
-**9.5** Reference the provision for the input rule or failed check.
+**9.4** Give each failure action its own provision that cites the input rule or check that failed.
 
 **9.6** Distinguish receipt of a message from acceptance as valid.
 
@@ -175,9 +161,8 @@ For an example, put the link-target heading before its block quote.
 
 **10.1** Use Simplified Technical English (ASD-STE100).
 
-**10.2** Keep sentences short.
-
-**10.3** Put one instruction in each sentence.
+**10.2** Use at most 20 words per provision or instruction sentence. Use at most 25 words per descriptive sentence.
+Count words using [ASD-STE100, section 8](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=110). Exclude the provision label.
 
 **10.4** Use the same term for the same concept.
 
@@ -195,15 +180,14 @@ For an example, put the link-target heading before its block quote.
 
 **11.6** Distinguish data values from their encoded forms.
 
-**11.7** Explain which quotation marks are delimiters.
+**11.7** Identify quotation marks used as delimiters and those that are part of a data value.
 
-**11.8** Do not confuse delimiters with quotation marks inside data.
+**11.9** Use these seven constraint table columns: `Variable / Parameter`, `Context`, `Rule reference`, `Type`, `Presence`, `Allowed Values`, and `Disallowed Values`.
 
-**11.9** Use these table columns: `Variable / Parameter`, `Context`, `Rule reference`, `Type`, `Presence`, `Allowed Values`, and `Disallowed Values`.
+**11.10** For each length limit, state the unit and the representation to measure. Give or cite the rules for counting, escaping, and encoding.
+When rewriting, flag any missing rule.
 
-**11.10** Give the rules for byte counts, escaping, and encoding in the specification or identify them in a normative reference.
-
-**11.11** Keep rule references short. Use the provision-to-step table for detailed interaction references.
+**11.11** Put the governing provision IDs in the `Rule reference` column. Put detailed interaction references in the provision-to-step table.
 
 [Example 4](#example-4) shows the required variable-constraint columns.
 
@@ -223,11 +207,11 @@ For an example, put the link-target heading before its block quote.
 
 **12.1** Put wire messages in fenced code blocks.
 
-**12.2** Use wire examples for typical flows and main errors.
+**12.2** Show at least one wire example for each specified success flow and each distinct error response format.
 
 **12.3** Mark illustrative examples as non-normative.
 
-**12.4** Link them to steps and provisions.
+**12.4** Put references to the applicable figures, message steps, and provisions at the end of each example.
 
 **12.5** Examples MUST NOT add requirements.
 
@@ -235,21 +219,11 @@ For an example, put the link-target heading before its block quote.
 
 **12.7** Identify placeholders and omitted data.
 
-**12.8** Place each example next to the provision or interaction it explains, instead of collecting examples at the end.
+**12.8** Introduce each example next to the provision or interaction it explains. Place the example immediately after its introduction.
 
-**12.9** Give each example a number and a title.
+**12.12** In Markdown, enclose the entire example in one block quote. Omit the end label.
 
-**12.10** Refer to examples by number.
-
-**12.11** Show each example's extent visually, without a separate end label.
-
-**12.12** In Markdown, format each example as a block quote.
-
-**12.13** Place each example immediately after the sentence that introduces it.
-
-**12.14** Start each example with a short sentence that explains what it shows.
-
-**12.15** Put supporting figure and provision references after the example content.
+**12.14** Open each example with one sentence that states what it shows.
 
 A full wire message is not needed for each case.
 
@@ -257,7 +231,8 @@ A full wire message is not needed for each case.
 
 **13.1** Use test vectors or test requirements for detailed cases.
 
-**13.2** Include valid, invalid, and boundary cases in those tests.
+**13.2** For each input constraint, test at least one value of each applicable kind (valid and invalid).
+Test each specified boundary. Include the nearest value on each side when it exists.
 
 **13.3** Give the expected result for each case and its governing provision.
 
@@ -283,13 +258,11 @@ A full wire message is not needed for each case.
 
 **14.2** Give the same document to at least two different AI models.
 
-**14.3** Ask each model to create an implementation independently.
+**14.3** Ask each model to produce its own implementation and test requirements independently.
 
 **14.4** Do an interoperability test with the implementations.
 
-**14.5** Compare the behavior of each implementation with the provisions.
-
-**14.6** Compare the AI-generated test requirements with the provisions.
+**14.5** Compare each model’s implementation behavior and test requirements with the provisions.
 
 **14.7** Record the models, inputs, assumptions, and results.
 
